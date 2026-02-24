@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yushi Bai | 白雨石 - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', -apple-system, sans-serif; scroll-behavior: smooth; }
+        .section-title { @apply text-2xl font-bold border-b-2 border-blue-600 pb-2 mb-8 mt-16 inline-block; }
+        .exp-card { @apply border-l-2 border-slate-200 pl-6 pb-10 relative last:pb-0; }
+        .exp-card::before { content: ''; @apply absolute -left-[9px] top-0 w-4 h-4 bg-blue-600 rounded-full border-4 border-white; }
+    </style>
+</head>
+<body class="bg-white text-slate-800" x-data="portfolioApp()" x-init="init()">
+
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-100">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex justify-between items-center">
+            <a href="#" class="font-bold text-xl tracking-tighter text-blue-600" x-text="t.name"></a>
+            <div class="flex items-center gap-6">
+                <button @click="toggleLang()" class="text-sm font-semibold px-4 py-2 rounded-full border border-slate-200 hover:bg-slate-50 transition-all">
+                    <span x-text="lang === 'zh' ? 'English' : '中文'"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 pt-32 pb-24">
+        <section class="mb-20">
+            <h1 class="text-5xl font-extrabold text-slate-900 mb-6" x-text="t.name"></h1>
+            <p class="text-xl text-slate-500 max-w-2xl leading-relaxed" x-text="t.bio"></p>
+            <div class="mt-8 flex flex-wrap gap-4 text-sm font-medium">
+                <span class="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-lg">📍 Hong Kong </span>
+                <span class="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-lg">📧 h1136758484@gmail.com</span>
+                <span class="flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-lg" x-text="t.edu_tag"></span>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title" x-text="t.sections.edu"></h2>
+            <div class="space-y-8">
+                <template x-for="edu in t.education">
+                    <div class="flex flex-col md:flex-row md:justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900" x-text="edu.school"></h3>
+                            <p class="text-blue-600 font-medium" x-text="edu.degree"></p>
+                            <p class="text-sm text-slate-500 mt-2" x-text="edu.courses"></p>
+                        </div>
+                        <span class="text-slate-400 font-medium text-sm" x-text="edu.date"></span>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title" x-text="t.sections.exp"></h2>
+            <div class="mt-4">
+                <template x-for="item in t.experience">
+                    <div class="exp-card">
+                        <div class="flex flex-col md:flex-row md:justify-between mb-4">
+                            <div>
+                                <h3 class="font-bold text-xl text-slate-900" x-text="item.company"></h3>
+                                <p class="text-blue-600 font-semibold" x-text="item.role"></p>
+                            </div>
+                            <span class="text-slate-400 text-sm font-medium" x-text="item.date"></span>
+                        </div>
+                        <ul class="list-disc list-outside ml-4 space-y-2 text-slate-600 text-[15px] leading-relaxed">
+                            <template x-for="point in item.points">
+                                <li x-text="point"></li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <section id="academic">
+            <h2 class="section-title" x-text="t.sections.academic"></h2>
+            <div class="space-y-8">
+                <template x-for="act in t.academic">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                        <h3 class="font-bold text-lg mb-2" x-text="act.title"></h3>
+                        <p class="text-slate-600 text-sm leading-relaxed" x-text="act.desc"></p>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-16">
+            <section>
+                <h2 class="section-title" x-text="t.sections.extracurricular"></h2>
+                <ul class="space-y-4">
+                    <template x-for="extra in t.extracurricular">
+                        <li class="flex gap-3">
+                            <span class="text-blue-600 mt-1">✦</span>
+                            <div class="text-[15px] text-slate-600" x-text="extra"></div>
+                        </li>
+                    </template>
+                </ul>
+            </section>
+            <section>
+                <h2 class="section-title" x-text="t.sections.skills"></h2>
+                <div class="flex flex-wrap gap-2">
+                    <template x-for="skill in t.skills">
+                        <span class="bg-slate-900 text-white text-xs px-3 py-1.5 rounded-md font-medium" x-text="skill"></span>
+                    </template>
+                </div>
+                <h3 class="font-bold mt-8 mb-4 text-slate-400 uppercase text-xs tracking-widest" x-text="t.sections.honors"></h3>
+                <ul class="text-sm space-y-2 text-slate-600">
+                    <template x-for="honor in t.honors">
+                        <li x-text="honor"></li>
+                    </template>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function portfolioApp() {
+            return {
+                lang: 'zh',
+                t: {},
+                data: {
+                    zh: {
+                        name: "白雨石 (Yushi)",
+                        bio: "香港城市大学公共政策与管理研究生，专注社会风险治理、公共经济与数据分析。具备政府机构、国际组织及市场推广的多元跨界经验。",
+                        edu_tag: "IELTS 6.5 | GPA 3.23",
+                        sections: {
+                            edu: "教育背景", exp: "专业经历", academic: "学术活动", extracurricular: "课外活动", skills: "专业技能", honors: "荣誉奖励"
+                        },
+                        education: [
+                            { school: "香港城市大学", degree: "公共政策及管理 硕士在读", date: "2025 - 至今", courses: "主修方向：公共政策分析、城市管理" },
+                            { school: "内蒙古大学", degree: "公共管理学 学士", date: "2021 - 2025", courses: "相关课程：公共经济学、社会科学研究方法、公共政策学、管理信息系统" }
+                        ],
+                        experience: [
+                            { 
+                                company: "香港 AIA 嘉年华 & AIMall", role: "市场推广助理 (兼职)", date: "2025.12 - 2026.01",
+                                points: [
+                                    "在 AIA 摩天轮区域进行现场推广，引导关注官方小红书及 Instagram，提升品牌线上曝光。",
+                                    "负责现场问卷派发与回收，累计收集 400 余份有效问卷，为活动效果评估提供支持。",
+                                    "协助中环线下推广，成功拓展约 200 名新用户。",
+                                    "支持 AIMall 与翠华餐厅的跨品牌联合推广活动。"
+                                ]
+                            },
+                            { 
+                                company: "香港学生总会内地生联会", role: "实习生", date: "2025.11 - 2025.12",
+                                points: ["负责新媒体账号与社群运营，参与内容策划以提升用户参与度。", "支持学生交流活动的宣传执行与现场流程管理。"]
+                            },
+                            { 
+                                company: "兴安盟红十字会", role: "赈济部实习生", date: "2024.07 - 2024.09",
+                                points: ["策划遗体、器官捐献宣传活动，为捐献者和受捐者提供 100 小时人道支持。", "维护捐献者数据库，协助改进造血干细胞及器官捐献的登记流程。"]
+                            },
+                            { 
+                                company: "阿尔山市新城街道办事处", role: "党群办公室行政秘书", date: "2023.07 - 2023.09",
+                                points: ["策划 2 次大型社区活动，通过资源整合与志愿者培训提高社会凝聚力。", "评估社区公益创业项目，设计访谈提纲收集贫困群体需求并对接资源。", "撰写党务材料并进行跨部门协调。"]
+                            },
+                            { 
+                                company: "内蒙古环境治理工程有限公司", role: "人力资源管理实习生", date: "2023.01 - 2023.02",
+                                points: ["应用成本效益分析评估员工未来价值，辅助建立薪酬与绩效管理体系。", "进行地区安置政策的比较分析，优化招聘材料与员工档案管理。", "设计并实施员工入职及离职深度访谈。"]
+                            }
+                        ],
+                        academic: [
+                            { title: "2024 国际碳中和实习项目", desc: "与欧盟专家协作，应用定量文献分析研究城市规划在可持续绿色城市中的作用，获评“优秀成员”。" },
+                            { title: "第七届中国社会风险治理高层论坛", desc: "作为学生代表参会，与顶尖专家探讨城乡社会风险管理的尖端议题。" }
+                        ],
+                        extracurricular: [
+                            "2025 香港未来科学大奖周志愿者：负责嘉宾接待、机场接机及现场协调。",
+                            "第四届阿尔山校友经济论坛志愿者。",
+                            "内蒙古大学“音悦汇”社团策划部部长。",
+                            "内蒙古大学公共管理学院文体部干事。"
+                        ],
+                        skills: ["SPSS", "Python", "Tableau", "STATA", "NVivo", "MS Office", "AI Prompt Engineering"],
+                        honors: ["2023 公共管理案例大赛一等奖", "2022 内蒙古大学优秀志愿者", "2021 内蒙古大学十佳歌手"]
+                    },
+                    en: {
+                        name: "Yushi Bai",
+                        bio: "Master's student at City University of Hong Kong in Public Policy and Administration. Experienced in government administration, international programs, and marketing with a focus on data-driven policy analysis.",
+                        edu_tag: "IELTS 6.5 | GPA 3.19",
+                        sections: {
+                            edu: "Education", exp: "Work Experience", academic: "Academic Projects", extracurricular: "Extracurriculars", skills: "Skills", honors: "Honors"
+                        },
+                        education: [
+                            { school: "City University of Hong Kong", degree: "MA in Public Policy and Administration", date: "2025 - Present", courses: "Focus: Urban Management, Policy Analysis" },
+                            { school: "Inner Mongolia University", degree: "BS in Public Administration", date: "2021 - 2025", courses: "Relevant: Public Economics, Social Research Methods, MIS" }
+                        ],
+                        experience: [
+                            { 
+                                company: "AIA Carnival & AIMall (HK)", role: "Marketing Assistant", date: "Dec 2025 - Jan 2026",
+                                points: [
+                                    "Enhanced brand exposure via social media (Xiaohongshu/Instagram) at the AIA Ferris Wheel area.",
+                                    "Collected 400+ valid survey responses for data-driven post-event evaluation.",
+                                    "Acquired approx. 200 new users in Central District via offline marketing.",
+                                    "Supported Tsui Wah Restaurant CNY joint promotion campaign."
+                                ]
+                            },
+                            { 
+                                company: "Mainland Students Association (HK)", role: "Intern", date: "Nov 2025 - Dec 2025",
+                                points: ["Managed social media content and online communities to boost student engagement.", "Coordinated promotional planning and event execution for student programs."]
+                            },
+                            { 
+                                company: "Xing'an League Red Cross", role: "Relief Department Intern", date: "Jul 2024 - Sep 2024",
+                                points: ["Organized organ donation campaigns and provided 100 hours of humanitarian support.", "Managed donor database and optimized stem cell registration processes."]
+                            },
+                            { 
+                                company: "Xincheng Sub-district Office", role: "Administrative Secretary", date: "Jul 2023 - Sep 2023",
+                                points: ["Implemented 2 large-scale activities to improve social cohesion via volunteer training.", "Evaluated community philanthropy projects and mapped resources for vulnerable groups."]
+                            }
+                        ],
+                        academic: [
+                            { title: "Int'l Carbon Neutrality Traineeship 2024", desc: "Collaborated with EU experts on sustainable green city planning using quantitative literature analysis." },
+                            { title: "7th China High-level Forum on Social Risk Governance", desc: "Represented students in discussions on cutting-edge urban social risk management." }
+                        ],
+                        extracurricular: [
+                            "Volunteer @ Hong Kong Future Science Prize 2025 (VIP Reception & Coordination).",
+                            "Volunteer @ 4th Alashan Alumni Economic Forum.",
+                            "Director of Planning @ 'Music and Joy' Club.",
+                            "Officer @ Cultural & Sports Dept, School of Public Administration."
+                        ],
+                        skills: ["SPSS", "Python", "Tableau", "STATA", "NVivo", "MS Office", "Large Language Models"],
+                        honors: ["1st Prize, Public Management Case Competition", "Outstanding Volunteer, IMU"]
+                    }
+                },
+                init() {
+                    const browserLang = navigator.language.startsWith('zh') ? 'zh' : 'en';
+                    this.lang = browserLang;
+                    this.t = this.data[this.lang];
+                },
+                toggleLang() {
+                    this.lang = this.lang === 'zh' ? 'en' : 'zh';
+                    this.t = this.data[this.lang];
+                    document.documentElement.lang = this.lang === 'zh' ? 'zh-CN' : 'en';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
